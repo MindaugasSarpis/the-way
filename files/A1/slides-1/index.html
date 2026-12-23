@@ -24,5 +24,11 @@
 <body>
   <div id="app"></div>
   
-</body>
+<style>.way-back { position: absolute; left: 3.5rem; top: .7rem; z-index: 40; font-size: 1rem; line-height: 1.2; letter-spacing: .04em; color: var(--dim, #8b97a6); text-decoration: none; border: 0; } .way-back:hover, .way-back:focus-visible { color: #fff; text-decoration: underline; } @media print { .way-back { display: none; } }</style><script>
+(() => {
+  const a = Object.assign(document.createElement('a'), { className: 'way-back', href: '/the-way/a1/', textContent: '← A1 notes' })
+  const place = () => { const s = /^#\/(\d|$)/.test(location.hash || '#/') && !/[?&]print/.test(location.href) && document.querySelector('#slide-content'); if (!s) a.remove(); else if (a.parentNode !== s) s.append(a) }
+  new MutationObserver(place).observe(document.getElementById('app'), { childList: true, subtree: true }); addEventListener('hashchange', place); place()
+})()
+</script></body>
 </html>

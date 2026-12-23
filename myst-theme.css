@@ -44,3 +44,10 @@ article .routes a { color: var(--notes-link) !important; }
 @media (max-width: 40rem) { .routes table, .routes tbody, .routes tr, .routes td { display: block; } .routes tr:has(th) { display: none; } .routes td { padding-top: .15rem; padding-bottom: .15rem; } }
 /* the link "¶" beside a heading shows only under a mouse; on a phone it stood unseen past the edge and widened the page */
 @media (max-width: 640px) { article :is(h1, h2, h3, h4) > a[title='Link to this Section'] { display: none; } }
+/* dark: the ground of the slides, almost black as on the front page, so that the white boxes behind the labels of a line drawing vanish when it is turned around */
+:root.dark { --myst-color-bg: #050507; --myst-color-bg-secondary: color-mix(in srgb, #050507, #8b97a6 10%); --myst-color-surface: color-mix(in srgb, #050507, #8b97a6 18%); }
+/* a picture quoted from a paper keeps its colours and its white ground, which is dimmed */
+.dark article figure img:not([src$='.svg']) { filter: brightness(.86); }
+/* the search box: the chosen result was white on light blue, and the page behind it lay under a light veil */
+.dark .myst-search-result-item[aria-selected=true] > a { background: #0b5c8a !important; }
+.dark body > .fixed.inset-0[class*='656c85cc'] { background: color-mix(in srgb, #050507 75%, transparent); }

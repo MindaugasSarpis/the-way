@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://mindaugassarpis.github.io/the-way/_front/share-29aeda05d4.jpg">
 <link rel="preload" href="/the-way/_front/lmroman10-regular-b6eb45b32e.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="/the-way/_front/front-33ZXHL76.js">
-<link rel="stylesheet" href="/the-way/_front/front-44d6ad02a4.css">
+<link rel="stylesheet" href="/the-way/_front/front-1e6a1f16f3.css">
 <style>
 @font-face { font-family: 'Latin Modern Roman'; src: url(/the-way/_front/lmroman10-regular-b6eb45b32e.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Latin Modern Roman'; src: url(/the-way/_front/lmroman10-italic-df10dad7c0.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
@@ -23,8 +23,8 @@
 .stage { --still: url(/the-way/_front/still-5c1f185ac5.webp); --still-phone: url(/the-way/_front/still-phone-831334f4d7.webp); }
 </style>
 <script>
-  // the theme the reader chose on the MyST pages, before anything is drawn
-  try { const t = localStorage.getItem('myst:theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t } catch {}
+  // dark, unless the reader chose light on the MyST pages (scripts/theme.mjs); before anything is drawn
+  try { if (localStorage.getItem('the-way:theme') === 'light') document.documentElement.dataset.theme = 'light' } catch {}
   document.documentElement.classList.add('js')
 </script>
 <meta property="og:site_name" content="The Way"/><meta name="twitter:card" content="summary"/><link rel="canonical" href="https://mindaugassarpis.github.io/the-way/"/></head>
@@ -67,6 +67,7 @@
     <div class="find"><label for="find">Find a topic</label> <input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="a word or an ID, such as Dalitz or P2"><span id="found" class="found" aria-live="polite"></span></div>
     <ul class="more" aria-label="Other pages">
       <li><a href="/the-way/topics/">The tracks as a drawn map</a></li>
+      <li><a href="/the-way/slides/">Slides and PDFs</a></li>
       <li><a href="/the-way/about/">About these notes</a></li>
       <li><a href="/the-way/conventions/">Conventions</a></li>
       <li><a href="/the-way/notation/">Notation</a></li>
