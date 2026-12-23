@@ -1,0 +1,44 @@
+/* Generated from tokens.json by "presentation-style build": change the value there.
+   Notes on the web (MyST book theme). One serif face, that of the PDF, so that text and formulas belong together.
+   MyST copies this stylesheet but not the fonts it names: copy notes/fonts/*.woff2 beside it after the build. */
+@font-face { font-family: 'LM Notes'; src: url('./lmroman10-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'LM Notes'; src: url('./lmroman10-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'LM Notes'; src: url('./lmroman10-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; }
+:root { --notes-fg: #1c1e21; --notes-link: #0b5c8a; --notes-hair: #d5d9de; --notes-dim: #5f6872; --notes-on: #e6f0f6; }
+.dark { --notes-fg: #e8ebef; --notes-link: #7dd3fc; --notes-hair: #343b44; --notes-dim: #a3adb8; --notes-on: #17303f; }
+/* sliders and checkboxes of the browser, also those of interactive parts, follow the page: WebKit drew them black on black */
+:root { color-scheme: light; } :root.dark { color-scheme: dark; }
+article { font-family: 'LM Notes', 'Latin Modern Roman', Georgia, serif !important; font-size: 1.16rem; line-height: 1.55; }
+article h1, article h2, article h3 { font-family: inherit !important; font-weight: 700 !important; letter-spacing: 0; }
+article h2 { font-size: 1.45rem !important; margin-top: 2.2rem !important; }
+article p { hyphens: auto; }
+article p, article li, article td, article figcaption { color: var(--notes-fg) !important; }
+@media (max-width: 640px) { article { font-size: 1.05rem; } article .katex-display { font-size: .9em; } }
+article p a, article li a, article figcaption a { color: var(--notes-link) !important; text-decoration: none; }
+article p a:hover { text-decoration: underline; }
+/* A wide equation scrolls inside its own box and never widens the page (phone). */
+article .katex-display { overflow-x: auto; overflow-y: hidden; padding: .15rem 0; }
+article .katex { font-size: 1.04em; }
+article figure table { font-size: 1rem; }
+article figure:has(table) { overflow-x: auto; }
+article figcaption { font-size: 1rem; line-height: 1.45; }
+/* Line drawings on a transparent ground: dark mode turns the light drawing around, hues kept. */
+.dark article figure img[src$='.svg'] { filter: invert(1) hue-rotate(180deg); }
+/* The landing page and the route pages: lists of topics by track. Appended to presentation-style's notes.css. */
+.tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 0 3.5rem; }
+.track { break-inside: avoid; }
+article .track h2 { font-size: 1.2rem !important; margin: 1.8rem 0 .4rem !important; padding-bottom: .3rem; border-bottom: 1px solid var(--notes-hair); }
+.topic p { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; margin: 0; padding: .16rem 0; line-height: 1.4; }
+.topic a { color: var(--notes-fg) !important; text-decoration: none !important; border: 0; padding-left: 2.6em; text-indent: -2.6em; }
+.topic a:hover, .topic a:focus-visible { text-decoration: underline !important; }
+.topic a strong { display: inline-block; min-width: 2.6em; text-indent: 0; color: var(--notes-link); }
+.topic .level, .legend { color: var(--notes-dim); font-size: .9rem; white-space: nowrap; }
+.topic.on { background: var(--notes-on); }
+.topic.off a, .topic.off a strong, .topic.known a, .topic.known a strong { color: var(--notes-dim) !important; font-weight: 400; }
+.topic.known .level { color: var(--notes-fg); }
+.legend span { margin-right: 1.4rem; } .legend .on { background: var(--notes-on); color: var(--notes-fg); padding: .1rem .5rem; }
+.routes td:last-child, .routes th:last-child { white-space: nowrap; }
+article .routes a { color: var(--notes-link) !important; }
+@media (max-width: 40rem) { .routes table, .routes tbody, .routes tr, .routes td { display: block; } .routes tr:has(th) { display: none; } .routes td { padding-top: .15rem; padding-bottom: .15rem; } }
+/* the link "¶" beside a heading shows only under a mouse; on a phone it stood unseen past the edge and widened the page */
+@media (max-width: 640px) { article :is(h1, h2, h3, h4) > a[title='Link to this Section'] { display: none; } }

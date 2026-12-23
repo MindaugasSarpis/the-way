@@ -1,0 +1,4 @@
+# Drafts carry <meta name="robots" content="noindex"> themselves: a robot has to read a page to see it.
+User-agent: *
+Allow: /
+Sitemap: https://mindaugassarpis.github.io/the-way/sitemap.xml

@@ -1,0 +1,1 @@
+import{n as e}from"../rolldown-runtime-CGguqr29.js";import{K as t,t as n}from"../modules/vue-BQ9wn_fp.js";import{H as r,o as i}from"../useNav-18BaYdO4.js";import{b as a,n as o}from"./dist-BVMCYfAT.js";function s(){let{request:e,release:n}=a();t(r,t=>{t?e(`screen`):n()},{immediate:!0})}function c(){return(c=e((()=>{o(),n(),i()})))()}export{s as n,c as t};
