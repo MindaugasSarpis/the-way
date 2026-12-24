@@ -1,0 +1,27 @@
+lhcb-cloud.0.bin ... lhcb-cloud.11.bin: the LHCb detector (Run 3, Upgrade I) as a point cloud of
+lit surfels (1 128 594 points), with the quarter on the viewer's side above the beam cut away and the
+cut faces drawn. File 0 is the far level (80 000 points), every further file 100 000 more; files 0-2
+are the phone level, all twelve the desktop level. Made by scripts/bake/lhcb_cloud.py, beside
+this file.
+
+Source geometry: LHCb's DD4hep detector description, https://gitlab.cern.ch/lhcb/Detector
+  (c) Copyright CERN for the benefit of the LHCb Collaboration.
+  Licensed under the GNU General Public License, version 3: https://www.gnu.org/licenses/gpl-3.0.html
+Converted to glTF by the HSF Phoenix project, https://github.com/HSF/phoenix
+  Licensed under the Apache License, version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+  The input: LHCb_light-draco.glb, a member of
+  https://raw.githubusercontent.com/HSF/phoenix/6b8bb197e871bf0384b2c534eaf62f3d10d78ee1/packages/phoenix-ng/projects/phoenix-app/src/assets/geometry/LHCb/LHCb.glb.zip
+  sha256 3562547e6b128623f7f60ef260429872f97383d6196f387f84a444b24e5ce620
+The magnet (coils and yoke) is this site's own, site/front/src/objects/detector.js beside this file.
+The structure added to the geometry's boxes (calorimeter modules, coil pancakes and turns, yoke plates)
+and the colours follow public descriptions and photographs, each named in lhcb_cloud.py.
+
+The derived point cloud is distributed under the GPL-3.0, with these notices kept; the licence's text is
+LICENSE-GPL-3.0.txt beside this file.
+Its programs lie in the folders scripts/ and site/ beside this file: scripts/bake/lhcb_cloud.py,
+lhcb_export.py, cloudfile.py and cloud_features.py, and site/front/src/objects/detector.js with the
+modules it imports (cloud.js, common.js, glow.js). From the folder of this file, with Blender 4.5 LTS,
+node with the package three 0.185.1, numpy and scipy,
+  python scripts/bake/lhcb_cloud.py --glb <path>/LHCb_light-draco.glb --blender <path>/blender --work work --out new/lhcb-cloud
+gives these files byte for byte, as new/lhcb-cloud.0.bin ... new/lhcb-cloud.11.bin (the site serves them
+under names with a hash of their content added).

@@ -1,0 +1,37 @@
+name: Mistake in the notes or slides
+description: A wrong formula, sign, number, reference, word or drawing, or a link that does not work.
+title: "Mistake: "
+labels: [mistake]
+body:
+  - type: markdown
+    attributes:
+      value: Reports are public. No name and no e-mail address is needed.
+  - type: input
+    id: page
+    attributes:
+      label: Page or slide
+      description: Already filled in if you came from a page or a slide. Otherwise its address, or the topic and the section.
+      placeholder: P2, section 2
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+      description: Give the number of the equation or figure if it has one.
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What it should be
+      description: If you know it, with the reason or a source.
+    validations:
+      required: false
+  - type: dropdown
+    id: reader
+    attributes:
+      label: I am a
+      options: [BSc student, MSc student, PhD student, other]
+    validations:
+      required: false

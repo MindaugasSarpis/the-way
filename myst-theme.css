@@ -3,9 +3,9 @@
 /* Generated from tokens.json by "presentation-style build": change the value there.
    Notes on the web (MyST book theme). One serif face, that of the PDF, so that text and formulas belong together.
    MyST copies this stylesheet but not the fonts it names: copy notes/fonts/*.woff2 beside it after the build. */
-@font-face { font-family: 'LM Notes'; src: url('./lmroman10-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; }
-@font-face { font-family: 'LM Notes'; src: url('./lmroman10-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; }
-@font-face { font-family: 'LM Notes'; src: url('./lmroman10-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; }
+@font-face { font-display: swap; font-family: 'LM Notes'; src: url('./lmroman10-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; }
+@font-face { font-display: swap; font-family: 'LM Notes'; src: url('./lmroman10-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; }
+@font-face { font-display: swap; font-family: 'LM Notes'; src: url('./lmroman10-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; }
 :root { --notes-fg: #1c1e21; --notes-link: #0b5c8a; --notes-hair: #d5d9de; --notes-dim: #5f6872; --notes-on: #e6f0f6; }
 .dark { --notes-fg: #e8ebef; --notes-link: #7dd3fc; --notes-hair: #343b44; --notes-dim: #a3adb8; --notes-on: #17303f; }
 /* sliders and checkboxes of the browser, also those of interactive parts, follow the page: WebKit drew them black on black */
@@ -51,3 +51,45 @@ article .routes a { color: var(--notes-link) !important; }
 /* the search box: the chosen result was white on light blue, and the page behind it lay under a light veil */
 .dark .myst-search-result-item[aria-selected=true] > a { background: #0b5c8a !important; }
 .dark body > .fixed.inset-0[class*='656c85cc'] { background: color-mix(in srgb, #050507 75%, transparent); }
+
+/* the lists for students: a written chapter has a frame, a full title and buttons, an outline is one quiet row */
+article .chapter { position: relative; margin: .9rem 0; } article .chapter p { margin: 0 !important; hyphens: none; }
+article .chapter p:first-child a { color: var(--notes-fg) !important; text-decoration: none !important; border: 0; } article .chapter p:first-child a:hover { text-decoration: underline !important; }
+article .chapter .start { display: inline-block; margin-right: .7rem; padding: .05rem .6rem; border-radius: 1rem; font-size: .95rem; background: var(--notes-link); color: var(--myst-color-bg); }
+article .chapter .word, article .chapter .time { color: var(--notes-dim); font-size: .95rem; margin-right: 1rem; }
+article .chapter.done { padding: .9rem 1.1rem 1rem; border: 1px solid var(--notes-link); border-radius: .4rem; background: var(--notes-on); } article .chapter.done p:first-child { font-size: 1.2rem; font-weight: 700; } article .chapter.done p:last-child { margin-top: .55rem !important; }
+article .chapter.done p:last-child a { display: inline-block; margin: .2rem .5rem .2rem 0; padding: .3rem 1rem; border: 1px solid var(--notes-link); border-radius: .3rem; background: var(--myst-color-bg); color: var(--notes-link) !important; text-decoration: none !important; } article .chapter.done p:last-child a:hover { background: var(--notes-link); color: var(--myst-color-bg) !important; }
+article .chapter.bare { padding: .1rem 1.1rem .5rem; border-left: 2px solid var(--notes-hair); } article .chapter.bare p, article .chapter.bare p:first-child a, article .chapter.bare strong { color: var(--notes-dim) !important; font-weight: 400; } article .chapter.bare p:nth-child(2) { font-size: 1rem; }
+article .chapter .link-icon.link-icon, article .report .link-icon.link-icon, article a[href*='/slides-']:not([href$='.pdf']) .link-icon.link-icon { display: none; } /* no "opens elsewhere" sign: a deck opens in the same tab */
+
+@media (max-width: 40rem) { article .chapter.done .time::after { content: '\A'; white-space: pre; } article .chapter.done .word, article .chapter.done .time { line-height: 2; } }
+/* head and end of a section: the pages beside it and its slides */
+article .beside { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: .4rem 1.2rem; margin: 0 0 1.6rem; padding: .5rem 0; border-top: 1px solid var(--notes-hair); border-bottom: 1px solid var(--notes-hair); font-size: 1rem; }
+article .beside p { margin: 0 !important; hyphens: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } article .beside p:nth-child(3) { text-align: right; }
+article .beside:not(.end) p:nth-child(1), article .beside:not(.end) p:nth-child(3) { display: flex; gap: .4rem; } article .beside:not(.end) p:nth-child(3) { justify-content: flex-end; } article .beside:not(.end) p:nth-child(odd) a { overflow: hidden; text-overflow: ellipsis; } article .beside:not(.end) p:nth-child(1):has(a)::before { content: '\2190'; color: var(--notes-link); } article .beside:not(.end) p:nth-child(3):has(a)::after { content: '\2192'; color: var(--notes-link); }
+article .beside a { color: var(--notes-link) !important; text-decoration: none !important; border: 0; white-space: nowrap !important; } article .beside a * { white-space: nowrap !important; } article .beside a:hover { text-decoration: underline !important; }
+article .beside a[href*='slides'] { display: inline-block; padding: .25rem .9rem; border: 1px solid var(--notes-link); border-radius: .3rem; } article .beside.end { display: block; } article .beside.end p { text-align: center; }
+@media (max-width: 40rem) { article .beside { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } article .beside p:nth-child(2) { grid-column: 1 / -1; grid-row: 1; text-align: center; } }
+article > .beside.end { order: 1; margin: 2.5rem 0 0; border: 0; } article > .myst-footer-links { order: 2; padding-top: 1rem !important; } article > .report { order: 3; margin-bottom: 2rem; } article:has(> .report.alone) > .myst-footer-links { display: none; } article > .report a { color: var(--notes-dim) !important; font-size: 1rem; }
+
+/* the same two links in the free right column, in view wherever one reads; only where there is such a column */
+article > .aside { display: none; }
+@media screen and (max-width: 79.99rem) { html[data-deep] article > .aside:has(a[href*='/slides-']) { display: block; position: fixed; right: .75rem; bottom: .75rem; z-index: 5; padding: 0 .9rem; border: 1px solid var(--notes-link); border-radius: 1.2rem; background: var(--myst-color-bg); } article > .aside p:has(a[href*='github.com']) { display: none; } } /* a phone has no such column: a small button in the middle of a page */
+@media screen and (min-width: 80rem) { article > .aside { display: block; position: fixed; right: max(1.5rem, calc(50vw - 40rem)); bottom: 1.5rem; width: 13rem; z-index: 5; padding: .7rem 0; border-top: 1px solid var(--notes-hair); background: var(--myst-color-bg); } } article > .aside p { margin: .3rem 0 !important; } article > .aside a { font-size: 1rem; text-decoration: none !important; border: 0; color: var(--notes-link) !important; } article > .aside a[href*='github.com'] { color: var(--notes-dim) !important; } article > .aside .link-icon.link-icon { display: none; }
+article .jump { hyphens: none; } article .jump a { display: inline-block; margin: 0 1.1rem .25rem 0; white-space: normal; }
+/* on a phone the contents box pushed the list of sections, or the links above the slides, off the first screen */
+@media (max-width: 1023px) { article:is(:has(#sections), :has(.jump)) > div:has(> .myst-outline-section, > .myst-outline) { display: none; } }
+/* the decks in a list: on a phone the title has a line of its own, so that a finger does not meet the PDF beside it */
+@media (max-width: 40rem) { article li p > a:first-child[href*='/slides-']:not([href$='.pdf']), article li > a:first-child[href*='/slides-']:not([href$='.pdf']) { display: block; padding: .45rem 0 .1rem; white-space: normal; } }
+article :is(h2, h3, section, [id]) { scroll-margin-top: 5.5rem; } /* what a link leads to stands clear of the bar at the top */
+article > .room { height: 55vh; } /* so that the last topic of the list of slides can come to the top */
+@media (max-width: 40rem) { .myst-primary-sidebar-item, .myst-toc-item { margin-block: 0 !important; } .myst-primary-sidebar-item-title, .myst-toc-item { padding-block: .3rem !important; } }
+/* the side list on a page of a chapter: this chapter and its sections alone. The menu above leads everywhere else */
+.myst-toc:has(> div .collapsible-content [aria-current=page]) > :not(:has([aria-current=page])), .myst-toc > div > .collapsible-content:has([aria-current=page]):not(:has(> a[aria-current=page])) > :not(:has([aria-current=page])) { display: none; } /* an outline has no sections: its neighbours stay */
+.myst-toc > div:has(> .collapsible-content [aria-current=page]):not(:has(> .collapsible-content > a[aria-current=page])) > .myst-toc-item { display: none; } .myst-toc > div > .collapsible-content:has([aria-current=page]):not(:has(> a[aria-current=page])) { padding-left: 0; }
+/* the theme's orange and red titles of corollaries and remarks are too faint on their light ground */
+html:not(.dark) .myst-proof-title, html:not(.dark) .myst-proof-title a { color: #17303f; }
+/* KaTeX's copy of a formula for screen readers stood past the edge of a phone and widened the page (belongs into presentation-style) */
+article .katex { position: relative; } article .katex > .katex-mathml { left: 0; top: 0; }
+/* a formula wider than the column scrolls; the edge behind which there is more of it fades (data-more: scripts/path.mjs) */
+@media screen { article .katex-display[data-more='r'] { mask-image: linear-gradient(to left, transparent, black 3rem); } article .katex-display[data-more='l'] { mask-image: linear-gradient(to right, transparent, black 3rem); } article .katex-display[data-more='lr'] { mask-image: linear-gradient(to right, transparent, black 3rem, black calc(100% - 3rem), transparent); } }

@@ -1,0 +1,29 @@
+name: Suggestion or question
+description: Something that is missing or hard to follow, or a question about the text.
+title: "Suggestion: "
+labels: [suggestion]
+body:
+  - type: markdown
+    attributes:
+      value: Reports are public. No name and no e-mail address is needed.
+  - type: input
+    id: page
+    attributes:
+      label: Page or slide
+      description: Already filled in if you came from a page or a slide. Leave it empty if it is about the whole site.
+      placeholder: P2, section 2
+    validations:
+      required: false
+  - type: textarea
+    id: text
+    attributes:
+      label: Suggestion or question
+    validations:
+      required: true
+  - type: dropdown
+    id: reader
+    attributes:
+      label: I am a
+      options: [BSc student, MSc student, PhD student, other]
+    validations:
+      required: false
