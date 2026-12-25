@@ -1,4 +1,4 @@
-Fonts and programs that The Way hands out, with their licences. The licence of the text and the figures is on the page About.
+Fonts and programs that The Way hands out, with their licences. The licence of the text and the figures is on the page About. The music has licences of its own, on the same page.
 The pages are made with MyST Markdown (mystmd, MIT), the slides with Slidev (MIT).
 
 ==============================================================================
