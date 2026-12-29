@@ -1,4 +1,6 @@
-Fonts and programs that The Way hands out, with their licences. The licence of the text and the figures is on the page About. The music has licences of its own, on the same page.
+Fonts and programs that The Way hands out, with their licences. The licence of the text and the figures is on the page About. The music has licences of its own, on the same page:
+- 'Inbound' (https://www.scottbuckley.com.au/library/inbound/) by Scott Buckley - released under CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/). www.scottbuckley.com.au. Edited for this site: four passages of eight bars left out (0:17–0:35, 0:48–1:05, 1:23–1:40 and 2:07–2:24 of the original), each join a short crossfade on the bar line; the last two seconds faded to silence; level changed.
+- 'Titan' (https://www.scottbuckley.com.au/library/titan/) by Scott Buckley - released under CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/). www.scottbuckley.com.au. Edited for this site: the whole piece; the last one and a half seconds faded to silence; level changed.
 The pages are made with MyST Markdown (mystmd, MIT), the slides with Slidev (MIT).
 
 ==============================================================================
