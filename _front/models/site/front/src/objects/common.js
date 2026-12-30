@@ -40,8 +40,17 @@ export const emissive = (color, intensity = 2) => new THREE.MeshBasicMaterial({ 
 /** A word or a symbol in the world, always facing the camera: a sprite drawn from a canvas. height: in world units. */
 export function label(text, { height = 0.5, color = '#dfe6f0', font = "'Latin Modern Roman', 'Times New Roman', serif", italic = false, opacity = 0.95 } = {}) {
   const px = 96, c = document.createElement('canvas'), g = c.getContext('2d'), f = `${italic ? 'italic ' : ''}${px}px ${font}`
+  // the bar of an antiparticle (U+0304 after its letter) is drawn here: the fonts place the combining mark badly or leave it out
+  const bars = []; let plain = ''
+  for (const ch of text) { if (ch === '\u0304') bars.push(plain.length); else plain += ch }
+  text = plain
   g.font = f; const w = Math.ceil(g.measureText(text).width) + px * 0.4
   c.width = w; c.height = Math.ceil(px * 1.35); g.font = f; g.fillStyle = color; g.textBaseline = 'middle'; g.fillText(text, px * 0.2, c.height / 2)
+  for (const i of bars) {
+    const last = [...text.slice(0, i)].at(-1) ?? '', x0 = px * 0.2 + g.measureText(text.slice(0, i - last.length)).width, m = g.measureText(last)
+    const y = c.height / 2 - m.actualBoundingBoxAscent - px * 0.09, lean = italic ? px * 0.12 : 0
+    g.fillRect(x0 + lean + m.width * 0.08, y, m.width * 0.84, px * 0.055)
+  }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, opacity, depthWrite: false, fog: true }))
   s.scale.set(height * c.width / c.height, height, 1); return s
