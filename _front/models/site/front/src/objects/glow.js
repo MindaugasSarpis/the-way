@@ -3,21 +3,25 @@
 // at least 0.7 pixels wide (sigma), wider than a pixel, as the stars' are (space.js); thinner or smaller than that, they
 // keep their width and give up brightness instead.
 import * as THREE from 'three'
+import { FINE_GLSL } from './common.js'
 
 const lineVert = /* glsl */ `
 attribute vec3 tang; attribute float side;
 uniform float dpr; uniform vec2 res; uniform float scale; uniform float core; uniform float halo; uniform float width;
 varying float vX; varying float vCore; varying float vHalo; varying float vGain; varying float vD;
+${FINE_GLSL}
 void main() {
   vec4 mv = modelViewMatrix * vec4(position, 1.0), mt = modelViewMatrix * vec4(position + tang * 0.05, 1.0);
   vec4 a = projectionMatrix * mv, b = projectionMatrix * mt;
   vec2 dir = (b.xy / b.w - a.xy / a.w) * res; dir = length(dir) > 1e-6 ? normalize(dir) : vec2(1.0, 0.0);
   float d = max(-mv.z, 1e-3), px = width * scale / d; // the line's own width in pixels (sigma of its core)
-  float sc = max(core * dpr, px), sh = max(halo * dpr, 3.0 * px);
+  // (its least width follows fine(), common.js: narrower on a screen of higher pixel ratio, and brighter across by as much,
+  // so the line carries the light it had)
+  float f = fine(dpr), sc = max(core * f, px), sh = max(halo * f, 3.0 * px);
   // a line is dimmer for its first metres from the vertex, where all of them meet and, the shallow ones lying almost on
   // top of each other, would add up to one bright bar
   float start = mix(0.12, 1.0, smoothstep(0.0, 5.0, position.z));
-  vCore = sc; vHalo = sh; vGain = start * (width > 0.0 ? min(1.0, px / (core * dpr)) * 0.6 + 0.4 : 1.0); vD = d;
+  vCore = sc; vHalo = sh; vGain = start * (width > 0.0 ? min(1.0, px / (core * f)) * 0.6 + 0.4 : 1.0) * clamp(core * dpr / sc, 1.0, dpr / f); vD = d;
   float hw = 3.0 * sh; vX = side * hw;
   a.xy += vec2(-dir.y, dir.x) * side * hw / res * 2.0 * a.w;
   gl_Position = a;
@@ -72,11 +76,12 @@ export function lineMaterial(color, { core = 0.7, halo = 2.6, haloGain = 0.18, w
 
 const grainVert = /* glsl */ `
 attribute vec4 grain; // radius in the world (0: a point), flux, the plane z the light comes on at, and a flash
-uniform float dpr; uniform float scale; uniform float reach; uniform float opacity;
+uniform float dpr; uniform float scale; uniform float reach; uniform float opacity; uniform float wide;
 varying vec3 vColor; varying float vHalf; varying float vSigma;
+${FINE_GLSL}
 void main() {
   vec4 mv = modelViewMatrix * vec4(position, 1.0); float d = max(-mv.z, 1e-3);
-  vSigma = max(0.7 * dpr, 0.5 * grain.x * scale / d); gl_PointSize = 5.0 * vSigma; vHalf = 2.5 * vSigma;
+  vSigma = max(0.7 * fine(dpr) * wide, 0.5 * grain.x * scale / d); gl_PointSize = 5.0 * vSigma; vHalf = 2.5 * vSigma;
   float since = reach - grain.z, on = step(0.0, since);
   vColor = color * grain.y * on * (1.0 + grain.w * exp(-since * 0.6)) * opacity;
   gl_Position = projectionMatrix * mv;
@@ -106,7 +111,7 @@ void main() {
 export function lightGrains(pos, col, grain) {
   const g = new THREE.BufferGeometry()
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('grain', new THREE.Float32BufferAttribute(grain, 4))
-  const uniforms = { dpr: { value: 1 }, scale: { value: 500 }, reach: { value: 1e9 }, opacity: { value: 1 }, res: { value: new THREE.Vector2() } }
+  const uniforms = { dpr: { value: 1 }, scale: { value: 500 }, reach: { value: 1e9 }, opacity: { value: 1 }, wide: { value: 1 }, res: { value: new THREE.Vector2() } }
   const mat = new THREE.ShaderMaterial({ uniforms, vertexShader: grainVert, fragmentShader: grainFrag, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })
   const p = new THREE.Points(g, mat); p.frustumCulled = false; p.onBeforeRender = before(uniforms)
   // three's opacity on the material, kept in step with the shader's (the page fades objects through material.opacity)
@@ -164,14 +169,14 @@ export function setPieces(mesh, ends) {
 }
 /**
  * The light of a line or of grains set just before each draw: gain(d, pr), d the distance from the camera to the object's
- * origin and pr the renderer's pixel ratio, becomes the material's opacity (in place of what the page set), and the pixel ratio the shader is given is
- * multiplied by spread(), which widens the line's core and halo or the grain (at its smallest size) by as much.
+ * origin and pr the renderer's pixel ratio, becomes the material's opacity (in place of what the page set), and spread()
+ * widens a grain (at its smallest size) by as much.
  */
 export function drawGain(obj, gain, spread = () => 1) {
   const was = obj.onBeforeRender, at = new THREE.Vector3(), me = new THREE.Vector3()
   obj.onBeforeRender = function (renderer, scene, camera, ...rest) {
     was.call(this, renderer, scene, camera, ...rest)
-    const u = this.material.uniforms; u.dpr.value *= spread()
+    const u = this.material.uniforms; if (u.wide) u.wide.value = spread()
     u.opacity.value = gain(camera.getWorldPosition(at).distanceTo(this.getWorldPosition(me)), renderer.getPixelRatio())
   }
   return obj

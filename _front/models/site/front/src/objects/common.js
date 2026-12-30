@@ -2,6 +2,20 @@
 import * as THREE from 'three'
 export const metal = (color, roughness = 0.3, extra = {}) => new THREE.MeshPhysicalMaterial({ color, metalness: 1, roughness, ...extra })
 export const paint = (color, roughness = 0.55, extra = {}) => new THREE.MeshPhysicalMaterial({ color, metalness: 0, roughness, clearcoat: 0.3, clearcoatRoughness: 0.4, ...extra })
+/**
+ * How wide a point or a line of light is drawn. Its core is a gaussian whose width (sigma) is set in pixels of the
+ * drawing buffer, never below 0.7 of them: narrower than that, a point's brightness depends on where it falls between
+ * pixels, and it twinkles as the camera moves. A core of 0.7 CSS pixels at every pixel ratio (as it was) makes a screen of
+ * ratio 2 draw each star 1.4 of its own pixels wide, with no more detail than a screen of ratio 1 shows. So the
+ * core is 0.45 CSS pixels wherever that is at least 0.7 buffer pixels (a pixel ratio of 1.56 and above) and 0.7 buffer
+ * pixels below that. fine(dpr) is the factor that replaces dpr in every size that is a spread of light: 1 up to a ratio of
+ * 1.56, then 0.643 dpr. Sizes that are distances on the page (the cap on a grain's light, a topic's disc) keep dpr, so
+ * the light of every point is what it was and only its spread is narrower.
+ */
+export const CORE = 0.7, CORE_CSS = 0.45
+export const FINE_GLSL = /* glsl */ `float fine(float dpr) { return max(1.0, ${(CORE_CSS / CORE).toFixed(4)} * dpr); }`
+/** The same in JavaScript, for sizes set outside a shader. */
+export const fine = (dpr) => Math.max(1, (CORE_CSS / CORE) * dpr)
 let dot = null
 /** A round soft sprite for points that glow. */
 export function dotTexture() {

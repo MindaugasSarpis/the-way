@@ -33,6 +33,7 @@
 // behind a nearer surface (a coarse depth picture of the cloud drawn first, see occluder()) gives up most of its light.
 // Colour: close to the stars, warm white near the collision to a cool white at the far end, with a trace of each
 // material's own hue; light from the collision (glow uniforms) warms what is near it.
+import { FINE_GLSL } from './common.js'
 export const HEADER = 64, STRIDE = 16, MAGIC = 'TWPC'
 
 export function parseHeader(buf) {
@@ -116,6 +117,7 @@ varying vec3 vColor; varying float vHalf; varying float vSigma;
 vec3 octDecode(vec2 e) { vec3 n = vec3(e, 1.0 - abs(e.x) - abs(e.y)); if (n.z < 0.0) n.xy = (1.0 - abs(n.yx)) * sign(n.xy); return normalize(n); }
 float sbyte(float b) { return b > 127.5 ? b - 256.0 : b; }
 uniform vec3 keyDir; uniform float keyGain; uniform float limb;
+${FINE_GLSL}
 /*STRUCTURE*/
 void main() {
   vec3 q = vec3(b0.x + b0.y * 256.0, b0.z + b0.w * 256.0, b1.x + b1.y * 256.0) / 65535.0;
@@ -141,7 +143,7 @@ void main() {
   float area = 0.8 * want * want, flux = area / (1.0 + area / (acap * dpr * dpr));
   // (and wider while the camera moves fast, the same light spread over more pixels, so a grain crossing them does not
   // switch pixels on and off: a motion blur of sorts; widen, 1.9, less on a slow GPU, where the pixels cost)
-  vSigma = 0.7 * dpr * clamp(sqrt(want / (2.5 * dpr)), 1.0, 1.4) * (1.0 + widen * motion); gl_PointSize = 4.4 * vSigma; vHalf = 2.2 * vSigma;
+  vSigma = 0.7 * fine(dpr) * clamp(sqrt(want / (2.5 * dpr)), 1.0, 1.4) * (1.0 + widen * motion); gl_PointSize = 4.4 * vSigma; vHalf = 2.2 * vSigma;
   // structure: edges, seams and boundaries carry the light, the faces between them a little
   // A face's grains crowd together on the screen as it turns edge-on (by 1 / |n.v|) and, all of them added, a face seen
   // edge-on, or a stack of plates seen along the beam, would burn to white; so the face's share of a grain is taken down
